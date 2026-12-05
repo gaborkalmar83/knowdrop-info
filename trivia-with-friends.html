@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia With Friends on Android: A Quiz Night on Your Phones</title>
+<meta name="description" content="Host a trivia game for up to 4 friends: pass one phone around, or join from your own phones with a room code, QR code or PIN. Free on Android.">
+<link rel="canonical" href="https://knowdrop.kalmarium.com/trivia-with-friends.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14532d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowdrop">
+<meta property="og:title" content="Trivia With Friends on Android: A Quiz Night on Your Phones">
+<meta property="og:description" content="Host a trivia game for up to 4 friends: pass one phone around, or join from your own phones with a room code, QR code or PIN. Free on Android.">
+<meta property="og:url" content="https://knowdrop.kalmarium.com/trivia-with-friends.html">
+<meta property="og:image" content="https://knowdrop.kalmarium.com/img/trivia-friends.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four hands holding phones around a round table with a stopwatch in the middle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trivia With Friends on Android: A Quiz Night on Your Phones">
+<meta name="twitter:description" content="Host a trivia game for up to 4 friends: pass one phone around, or join from your own phones with a room code, QR code or PIN. Free on Android.">
+<meta name="twitter:image" content="https://knowdrop.kalmarium.com/img/trivia-friends.jpg">
+<style>
+  :root { --bg:#f6faf7; --text:#12201a; --muted:#4b5d53; --card:#ffffff; --line:#d7e5dc; --brand:#14532d; --brand-2:#15803d; --link:#1d4ed8; --accent:#facc15; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0f0d; --text:#e8efea; --muted:#a3b8ab; --card:#121a16; --line:#22322a; --brand:#22c55e; --brand-2:#16a34a; --link:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(120deg,#14532d,#0e7490); color:#fff; padding:28px 0 32px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { border-radius:20px; flex:none; }
+  header h1 { margin:0; font-size:1.55rem; line-height:1.2; }
+  header .lead { color:#d1fae5; margin:16px 0 20px; font-size:1.05rem; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; text-decoration:none; padding:14px 22px; border-radius:10px; line-height:1.2; }
+  .btn:hover { background:#d1fae5; }
+  .cta-bottom { margin:24px 0 0; }
+  .guides ul { padding-left:20px; }
+  .play-badge:focus-visible, .btn:focus-visible, a:focus-visible, .shots:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.9rem; margin:10px 0 0; color:#d1fae5; }
+  h2 { color:var(--brand); font-size:1.3rem; margin:36px 0 10px; padding-bottom:4px; border-bottom:3px solid var(--accent); display:inline-block; }
+  h3 { font-size:1.05rem; margin:0 0 4px; }
+  a { color:var(--link); }
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 12px; margin:12px -16px 0; }
+  .shots img { scroll-snap-align:start; flex:none; width:200px; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; gap:12px; grid-template-columns:1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand-2); border-radius:12px; padding:12px 16px; }
+  .card p { margin:0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .more ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding:20px 0 36px; color:var(--muted); font-size:.92rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } header h1 { font-size:2rem; } .shots img { width:220px; } }
+  .crumb { color:#d1fae5; font-size:.95rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:2px; }
+  .crumb:hover { text-decoration:underline; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .play-badge:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,220px)); gap:14px; margin:18px 0 6px; }
+  .pair figure { margin:0; }
+  .pair img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .pair figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  .cta-bottom { margin:24px 0 0; }
+  .related ul { padding-left:20px; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "How many players can join a Knowdrop trivia game?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 4 players can play one game, either on one phone with pass and play, or each on their own phone in an online game."}},
+  {"@type": "Question", "name": "How do friends join an online game?", "acceptedAnswer": {"@type": "Answer", "text": "The host shares a room code, a QR code or a PIN, or opens the game so anyone can join. Friends join from their own phones."}},
+  {"@type": "Question", "name": "Can I choose the topics for a quiz night?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The host picks categories, themed packs or picture packs, and 5, 10, 15 or 20 questions per game."}},
+  {"@type": "Question", "name": "Can I play against a friend who is not online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Play 7 questions, send the challenge code in any chat, and your friend plays the same questions later."}}
+]}
+</script>
+<script defer src="https://overwatch.kalmarium.com/h.js" data-app="knowdrop"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/icon.png" width="72" height="72" alt="Knowdrop app icon: a smiling water drop with a green brain">
+      <div>
+        <a class="crumb" href="./">Knowdrop</a>
+        <h1>Trivia with friends: a quiz night on your phones</h1>
+      </div>
+    </div>
+    <p class="lead">Knowdrop turns your phones into a quiz night. Pass one phone around or join an online game with a room code, then see who answers fastest.</p>
+    <div class="hero-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dtrivia-with-friends" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto"></a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Two ways to play together</h2>
+  <p><strong>One phone, pass and play.</strong> Host a trivia party game for 2 to 4 players on a single phone. You pass it around, and everyone gets the same questions.</p>
+  <p><strong>Each on your own phone.</strong> Host an online game and friends join with a room code, a QR code, a PIN, or an open game anyone can join. Up to 4 players play the same questions at the same time.</p>
+
+  <h2>You choose the quiz</h2>
+  <p>The host picks the topics: any of the 13 categories, themed packs, or picture packs, and 5, 10, 15 or 20 questions. Want a flags round, a film round or a capitals round? <a href="flags-quiz.html">Picture Reveal</a> and <a href="capitals-quiz.html">Countries &amp; Capitals</a> are both on the menu.</p>
+
+  <h2>Fast and fair</h2>
+  <p>A crown goes to the fastest correct answer on each question, and the final round pays double points, so a comeback is always possible. Hints and droplets are switched off in battles, so nobody can buy an advantage.</p>
+
+  <h2>Challenge a friend who is not online</h2>
+  <p>Play 7 questions, send the challenge code over WhatsApp or any chat, and your friend plays the exact same questions later. You can also add friends with a code or QR and compare scores on daily and weekly leaderboards. Only your name is shown, never your email.</p>
+
+  <h2>What you need</h2>
+  <p>Knowdrop is free to play and needs Android 8.0 or newer. Solo play works offline; online games and leaderboards need a connection. There is no sign-up form and no email address to give. Free players see a small banner ad on menu and result screens, never during a game.</p>
+  <p>Every question is fact-checked before it ships, see <a href="how-we-fact-check.html">how that works</a>, and the daily quiz for everyone is described in <a href="daily-trivia.html">the Daily Drop guide</a>.</p>
+  <figure class="pair" style="grid-template-columns:1fr"><img src="img/trivia-friends.jpg" width="1200" height="630" loading="lazy" alt="Four hands holding phones around a round table with a stopwatch in the middle"><figcaption>Illustration made with AI for this page.</figcaption></figure>
+
+  <h2>Questions and answers</h2>
+  <details><summary>How many players can join a Knowdrop trivia game?</summary><p>Up to 4 players can play one game, either on one phone with pass and play, or each on their own phone in an online game.</p></details>
+  <details><summary>How do friends join an online game?</summary><p>The host shares a room code, a QR code or a PIN, or opens the game so anyone can join. Friends join from their own phones.</p></details>
+  <details><summary>Can I choose the topics for a quiz night?</summary><p>Yes. The host picks categories, themed packs or picture packs, and 5, 10, 15 or 20 questions per game.</p></details>
+  <details><summary>Can I play against a friend who is not online?</summary><p>Yes. Play 7 questions, send the challenge code in any chat, and your friend plays the same questions later.</p></details>
+
+  <p class="cta-bottom"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dtrivia-with-friends" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto" loading="lazy"></a></p>
+
+  <section class="related" aria-labelledby="rel-h">
+  <h2 id="rel-h">More about Knowdrop</h2>
+  <ul>
+    <li><a href="./">Knowdrop home page</a></li>
+    <li><a href="daily-trivia.html">Daily trivia quiz: the Daily Drop</a></li>
+    <li><a href="flags-quiz.html">Flags quiz: guess the flag as it comes into focus</a></li>
+    <li><a href="capitals-quiz.html">World capitals quiz: name the capital of 190+ countries</a></li>
+    <li><a href="trivia-with-friends.html">Trivia with friends: a quiz night on your phones</a></li>
+    <li><a href="how-we-fact-check.html">How every trivia question is fact-checked</a></li>
+  </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">&copy; 2026 Kalmarium Services B.V., Almere, the Netherlands. <a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=footer">All Kalmarium apps</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a><br>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
+</body>
+</html>

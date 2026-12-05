@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Capitals Quiz for Android: Capitals of 190+ Countries</title>
+<meta name="description" content="Name the capital of more than 190 countries in Knowdrop: 1,100+ fact-checked questions by continent, hard capitals included. Works offline, free on Android.">
+<link rel="canonical" href="https://knowdrop.kalmarium.com/capitals-quiz.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14532d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowdrop">
+<meta property="og:title" content="World Capitals Quiz for Android: Capitals of 190+ Countries">
+<meta property="og:description" content="Name the capital of more than 190 countries in Knowdrop: 1,100+ fact-checked questions by continent, hard capitals included. Works offline, free on Android.">
+<meta property="og:url" content="https://knowdrop.kalmarium.com/capitals-quiz.html">
+<meta property="og:image" content="https://knowdrop.kalmarium.com/img/capitals-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An antique globe, an open atlas and a map with pins on city locations">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Capitals Quiz for Android: Capitals of 190+ Countries">
+<meta name="twitter:description" content="Name the capital of more than 190 countries in Knowdrop: 1,100+ fact-checked questions by continent, hard capitals included. Works offline, free on Android.">
+<meta name="twitter:image" content="https://knowdrop.kalmarium.com/img/capitals-quiz.jpg">
+<style>
+  :root { --bg:#f6faf7; --text:#12201a; --muted:#4b5d53; --card:#ffffff; --line:#d7e5dc; --brand:#14532d; --brand-2:#15803d; --link:#1d4ed8; --accent:#facc15; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0f0d; --text:#e8efea; --muted:#a3b8ab; --card:#121a16; --line:#22322a; --brand:#22c55e; --brand-2:#16a34a; --link:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(120deg,#14532d,#0e7490); color:#fff; padding:28px 0 32px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { border-radius:20px; flex:none; }
+  header h1 { margin:0; font-size:1.55rem; line-height:1.2; }
+  header .lead { color:#d1fae5; margin:16px 0 20px; font-size:1.05rem; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; text-decoration:none; padding:14px 22px; border-radius:10px; line-height:1.2; }
+  .btn:hover { background:#d1fae5; }
+  .cta-bottom { margin:24px 0 0; }
+  .guides ul { padding-left:20px; }
+  .play-badge:focus-visible, .btn:focus-visible, a:focus-visible, .shots:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.9rem; margin:10px 0 0; color:#d1fae5; }
+  h2 { color:var(--brand); font-size:1.3rem; margin:36px 0 10px; padding-bottom:4px; border-bottom:3px solid var(--accent); display:inline-block; }
+  h3 { font-size:1.05rem; margin:0 0 4px; }
+  a { color:var(--link); }
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 12px; margin:12px -16px 0; }
+  .shots img { scroll-snap-align:start; flex:none; width:200px; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; gap:12px; grid-template-columns:1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand-2); border-radius:12px; padding:12px 16px; }
+  .card p { margin:0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .more ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding:20px 0 36px; color:var(--muted); font-size:.92rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } header h1 { font-size:2rem; } .shots img { width:220px; } }
+  .crumb { color:#d1fae5; font-size:.95rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:2px; }
+  .crumb:hover { text-decoration:underline; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .play-badge:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,220px)); gap:14px; margin:18px 0 6px; }
+  .pair figure { margin:0; }
+  .pair img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .pair figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  .cta-bottom { margin:24px 0 0; }
+  .related ul { padding-left:20px; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "Is there a world capitals quiz in Knowdrop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Countries &amp; Capitals category has more than 1,100 questions, a capital question for more than 190 countries, and a separate World Capitals pack of 100 questions."}},
+  {"@type": "Question", "name": "Does it cover every country?", "acceptedAnswer": {"@type": "Answer", "text": "It covers more than 190 countries. Capitals that are disputed or moving are worded carefully, and a few states with no separate capital city are asked about in a different way."}},
+  {"@type": "Question", "name": "Can I practise one continent at a time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Countries &amp; Capitals is split into Europe, Asia, Africa, the Americas, and Oceania and islands, and you can pick one or play them all."}},
+  {"@type": "Question", "name": "Does the capitals quiz work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The whole game works offline, so you can play on a plane or a train. Online features such as friends, leaderboards and live parties need a connection."}}
+]}
+</script>
+<script defer src="https://overwatch.kalmarium.com/h.js" data-app="knowdrop"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/icon.png" width="72" height="72" alt="Knowdrop app icon: a smiling water drop with a green brain">
+      <div>
+        <a class="crumb" href="./">Knowdrop</a>
+        <h1>World capitals quiz: name the capital of 190+ countries</h1>
+      </div>
+    </div>
+    <p class="lead">Knowdrop has a world capitals quiz built in: more than 1,100 fact-checked questions, with a capital question for more than 190 countries, from Paris to Ouagadougou.</p>
+    <div class="hero-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcapitals-quiz" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto"></a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>How the world capitals quiz works</h2>
+  <p>The Countries &amp; Capitals category in Knowdrop holds more than 1,100 trivia questions, and it has a capital question for more than 190 countries. Every question has four answers. After each one you see a fun fact and a link to the source, so a wrong guess still teaches you the capital.</p>
+  <p>The questions come in three shapes, so the quiz does not feel like flash cards: <em>What is the capital of&hellip;?</em>, <em>Which country has the capital&hellip;?</em>, and clue questions such as a city described by its river, its hills or its history. Difficulty runs from easy capitals like Paris to hard ones such as Ouagadougou, so a beginner and a geography fan can both play.</p>
+
+  <h2>Capitals that catch people out</h2>
+  <ul>
+    <li><strong>Australia:</strong> the capital is Canberra, not Sydney or Melbourne.</li>
+    <li><strong>Ivory Coast:</strong> the official capital is Yamoussoukro, while Abidjan is the largest city.</li>
+    <li><strong>Bolivia:</strong> Sucre is the constitutional capital, while the government sits in La Paz.</li>
+    <li><strong>Kazakhstan:</strong> the capital moved from Almaty to Astana in 1997.</li>
+    <li><strong>Switzerland:</strong> Bern is the federal city, and the country has no official capital in its constitution.</li>
+  </ul>
+  <p>A few capitals are disputed or moving, and a few states have no separate capital at all. Knowdrop words those questions carefully, so the answer stays true whatever the headlines say.</p>
+
+  <h2>Pick a continent, or play them all</h2>
+  <p>Countries &amp; Capitals is split into Europe, Asia, Africa, the Americas, and Oceania and islands. Tap the category on the home screen and choose one continent, or play all of it. There is also a separate World Capitals themed pack of 100 questions, and flags have their own picture quiz called <a href="flags-quiz.html">Picture Reveal</a>.</p>
+
+  <h2>Play it alone or with friends</h2>
+  <p>Play solo whenever you like. The game works offline, so you can learn capitals on a plane or a train. For a quiz night, host a game and pick Countries &amp; Capitals as the topic: friends join from their own phones with a room code, a QR code or a PIN, as described in <a href="trivia-with-friends.html">trivia with friends</a>.</p>
+  <p>Every question is checked against reliable sources before it reaches the app, as explained in <a href="how-we-fact-check.html">how Knowdrop questions are fact-checked</a>. Knowdrop is free to play, with no lives, no energy and no waiting timers. Free players see a small banner ad on menu and result screens, never during a question. It needs Android 8.0 or newer.</p>
+  <figure class="pair" style="grid-template-columns:1fr"><img src="img/capitals-quiz.jpg" width="1200" height="630" loading="lazy" alt="An antique globe, an open atlas and a map with pins on city locations"><figcaption>Illustration made with AI for this page.</figcaption></figure>
+
+  <h2>Questions and answers</h2>
+  <details><summary>Is there a world capitals quiz in Knowdrop?</summary><p>Yes. The Countries &amp; Capitals category has more than 1,100 questions, a capital question for more than 190 countries, and a separate World Capitals pack of 100 questions.</p></details>
+  <details><summary>Does it cover every country?</summary><p>It covers more than 190 countries. Capitals that are disputed or moving are worded carefully, and a few states with no separate capital city are asked about in a different way.</p></details>
+  <details><summary>Can I practise one continent at a time?</summary><p>Yes. Countries &amp; Capitals is split into Europe, Asia, Africa, the Americas, and Oceania and islands, and you can pick one or play them all.</p></details>
+  <details><summary>Does the capitals quiz work offline?</summary><p>Yes. The whole game works offline, so you can play on a plane or a train. Online features such as friends, leaderboards and live parties need a connection.</p></details>
+
+  <p class="cta-bottom"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcapitals-quiz" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto" loading="lazy"></a></p>
+
+  <section class="related" aria-labelledby="rel-h">
+  <h2 id="rel-h">More about Knowdrop</h2>
+  <ul>
+    <li><a href="./">Knowdrop home page</a></li>
+    <li><a href="daily-trivia.html">Daily trivia quiz: the Daily Drop</a></li>
+    <li><a href="flags-quiz.html">Flags quiz: guess the flag as it comes into focus</a></li>
+    <li><a href="capitals-quiz.html">World capitals quiz: name the capital of 190+ countries</a></li>
+    <li><a href="trivia-with-friends.html">Trivia with friends: a quiz night on your phones</a></li>
+    <li><a href="how-we-fact-check.html">How every trivia question is fact-checked</a></li>
+  </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">&copy; 2026 Kalmarium Services B.V., Almere, the Netherlands. <a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=footer">All Kalmarium apps</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a><br>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
+</body>
+</html>
