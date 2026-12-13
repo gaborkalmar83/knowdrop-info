@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowdrop FAQ: Daily Drop, Scores and Friends</title>
+<meta name="description" content="Answers about Knowdrop: how the Daily Drop works, streaks and freezes, scoring, leaderboards, friends, offline play, accounts, ads and reporting a question.">
+<link rel="canonical" href="https://knowdrop.kalmarium.com/faq.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14532d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowdrop">
+<meta property="og:title" content="Knowdrop FAQ: Daily Drop, Scores and Friends">
+<meta property="og:description" content="Answers about Knowdrop: how the Daily Drop works, streaks and freezes, scoring, leaderboards, friends, offline play, accounts, ads and reporting a question.">
+<meta property="og:url" content="https://knowdrop.kalmarium.com/faq.html">
+<meta property="og:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knowdrop, fresh trivia every day, with the water drop mascot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Knowdrop FAQ: Daily Drop, Scores and Friends">
+<meta name="twitter:description" content="Answers about Knowdrop: how the Daily Drop works, streaks and freezes, scoring, leaderboards, friends, offline play, accounts, ads and reporting a question.">
+<meta name="twitter:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<style>
+  :root { --bg:#f6faf7; --text:#12201a; --muted:#4b5d53; --card:#ffffff; --line:#d7e5dc; --brand:#14532d; --brand-2:#15803d; --link:#1d4ed8; --accent:#facc15; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0f0d; --text:#e8efea; --muted:#a3b8ab; --card:#121a16; --line:#22322a; --brand:#22c55e; --brand-2:#16a34a; --link:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(120deg,#14532d,#0e7490); color:#fff; padding:28px 0 32px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { border-radius:20px; flex:none; }
+  header h1 { margin:0; font-size:1.55rem; line-height:1.2; }
+  header .lead { color:#d1fae5; margin:16px 0 20px; font-size:1.05rem; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .app-badge{margin-left:12px;vertical-align:middle}.app-badge img{height:58px;width:auto;display:block}.hero-cta .app-badge,.cta .app-badge{margin-left:0}
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; text-decoration:none; padding:14px 22px; border-radius:10px; line-height:1.2; }
+  .btn:hover { background:#d1fae5; }
+  .cta-bottom { margin:24px 0 0; }
+  .guides ul { padding-left:20px; }
+  .play-badge:focus-visible, .btn:focus-visible, a:focus-visible, .shots:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.9rem; margin:10px 0 0; color:#d1fae5; }
+  h2 { color:var(--brand); font-size:1.3rem; margin:36px 0 10px; padding-bottom:4px; border-bottom:3px solid var(--accent); display:inline-block; }
+  h3 { font-size:1.05rem; margin:0 0 4px; }
+  a { color:var(--link); }
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 12px; margin:12px -16px 0; }
+  .shots img { scroll-snap-align:start; flex:none; width:200px; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; gap:12px; grid-template-columns:1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand-2); border-radius:12px; padding:12px 16px; }
+  .card p { margin:0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .more ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding:20px 0 36px; color:var(--muted); font-size:.92rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } header h1 { font-size:2rem; } .shots img { width:220px; } }
+  .crumb { color:#d1fae5; font-size:.95rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:2px; }
+  .crumb:hover { text-decoration:underline; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .play-badge:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,220px)); gap:14px; margin:18px 0 6px; }
+  .pair figure { margin:0; }
+  .pair img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .pair figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  .cta-bottom { margin:24px 0 0; }
+  .related ul { padding-left:20px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does the Daily Drop work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every day at 00:00 UTC a new Daily Drop arrives: 10 questions, 3 easy, then 4 medium, then 3 hard. Everyone gets the same 10 questions, so you can compare scores with friends. You can play each day's Drop once. If you close the app by accident, you continue at the same question."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When does the new Drop arrive in my time zone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At 00:00 UTC for everyone. In the Netherlands that is 01:00 in winter and 02:00 in summer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which questions are in the Daily Drop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Text questions from the original core set of the 13 categories. Themed packs, picture questions, audio clips and language drills are not used. Questions added later do not change the Drop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I replay an old Daily Drop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, in Past Drops, which lists every Daily Drop since number 1. Replays are just for fun: they are not ranked and give no water droplets. Past Drops comes with the Remove ads forever purchase."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the streak work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Finishing a Daily Drop on consecutive days builds a streak. Days are UTC days, the same days the Drop uses, so travelling or changing time zone does not break it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a streak freeze?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Free players get one streak freeze every week. If you miss a day, the freeze is used automatically when you next finish a Drop, and your streak survives. Unused freezes do not pile up from week to week."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is a question scored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In solo play a correct answer is worth 100 points plus up to 50 for speed, and a wrong answer or no answer is worth 0. You get 15 seconds per question in a classic round, 5 seconds in Speed Run. A reading time setting of 0 to 3 seconds gives you extra time to read without changing the points."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who decides the Daily Drop score on the leaderboard?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The server. It rebuilds the same Drop and scores your answers itself, so the phone's own number is never trusted. The category, correct answer and streak boards use totals reported by each phone, so they are just for fun."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my score not on the leaderboard yet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Boards refresh every hour, although your own new score shows right away. You also need to be online at some point: a Drop played offline is sent when the phone has a connection again, and the server accepts Drops from the last 7 days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are water droplets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Water droplets are the in-game currency for solo hints: 50/50, 10 extra seconds and Skip. You earn them by playing, including a streak bonus. Hints are switched off in battles and challenge codes, so nobody can buy an advantage there. Droplets stay on the phone they were earned on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I play Knowdrop with friends?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two ways. Pass and play lets 2 to 4 players share one phone. Online, a host creates a game and friends join from their own phones with a room code, a QR code, a PIN, or an open game anyone can join. The host chooses the topics and 5, 10, 15 or 20 questions. A crown goes to the fastest correct answer and the final round pays double points."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I add friends?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add friends with a code or a QR code, then compare scores on the daily and weekly leaderboards. Only your name is shown, never your email. A setting lets you choose who can invite you: everyone, friends, nobody, or an open pool."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a challenge code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Play 7 questions, send the code in WhatsApp or any chat, and your friend plays the exact same questions, even later and even offline, and tries to beat your score."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can players chat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no free text chat. Reactions are stickers and emoji only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Knowdrop work offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Solo play, the Daily Drop, picture rounds and pass and play work without a connection. Friends, online games and leaderboards need one. The page about the offline trivia game has the full list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No account is needed to play. When you pick a nickname and an avatar, the app quietly creates a simple online account for friends and leaderboards, without an email address or a password."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have a new phone. Can I keep my progress?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you sign in with Google. That brings back your stats, streak, stickers and trophies. Water droplets stay on the old phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Knowdrop free? How do I remove ads?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is free to play. There are no lives, no energy and no waiting timers. Free players see a small banner on menu and result screens, never during a question or a match, and none in the first 3 days. The Shop has a one-time Remove ads forever purchase, which also unlocks Past Drops. Restore purchases brings it back on another device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I delete my data and my online account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use the delete option in the app settings. It removes your stats, streak, droplets, suggestions and settings from the phone, and your online account if you have one. Purchases stay with your Google account and can be restored. If the online account cannot be reached, nothing is wiped, so you can try again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which phones does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Android 8.0 or newer, and iPhone and iPad through the App Store."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are the questions made and checked?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Questions are written with the help of AI and then checked by a separate, independent fact-check against reliable sources. After each answer you see a fun fact and a source link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I think a question is wrong. What do I do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tap Report on the question, pick a reason such as a wrong answer, more than one right answer, outdated or a typo, and we will look at it. You can also email kalmariumservices@gmail.com."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I suggest a topic or a question?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can suggest a topic, vote for topics, or suggest a full question. Good ideas are reviewed and fact-checked before they can appear."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get a daily reminder?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, and it is optional. If you switch it on, you get at most 2 a day and never at night."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://apps.kalmarium.com/#org",
+   "name": "Kalmarium Services",
+   "legalName": "Kalmarium Services B.V.",
+   "alternateName": [
+    "Kalmarium",
+    "Kalmarium Apps"
+   ],
+   "url": "https://apps.kalmarium.com/",
+   "logo": "https://apps.kalmarium.com/brand/dev-icon-512.png",
+   "email": "kalmariumservices@gmail.com",
+   "sameAs": [
+    "https://play.google.com/store/apps/developer?id=Kalmarium+Services",
+    "https://www.youtube.com/@kalmariumservices",
+    "https://kalmarium.com"
+   ]
+  }
+ ]
+}
+</script>
+<script defer src="https://overwatch.kalmarium.com/h.js" data-app="knowdrop"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/icon.png" width="72" height="72" alt="Knowdrop app icon: a smiling water drop with a green brain">
+      <div>
+        <a class="crumb" href="./">Knowdrop</a>
+        <h1>Knowdrop FAQ: Daily Drop, scores and friends</h1>
+      </div>
+    </div>
+    <p class="lead">Short answers about how Knowdrop works, checked against the app: the Daily Drop, streaks, scores, friends, offline play, accounts and mistakes.</p>
+    <div class="hero-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-faq" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></div>
+  </div>
+</header>
+<main class="wrap">
+  <p>Knowdrop is a daily trivia quiz for Android and iOS by Kalmarium Services. These answers are grouped by topic. For anything missing, email <a href="mailto:kalmariumservices@gmail.com">kalmariumservices@gmail.com</a>. Longer guides: the <a href="daily-trivia.html">Daily Drop</a>, <a href="offline-trivia-game.html">offline play</a>, the <a href="daily-trivia-categories.html">categories</a> and <a href="trivia-with-friends.html">trivia with friends</a>.</p>
+
+  <h2>The Daily Drop</h2>
+  <details><summary>How does the Daily Drop work?</summary><p>Every day at 00:00 UTC a new Daily Drop arrives: 10 questions, 3 easy, then 4 medium, then 3 hard. Everyone gets the same 10 questions, so you can compare scores with friends. You can play each day's Drop once. If you close the app by accident, you continue at the same question.</p></details>
+  <details><summary>When does the new Drop arrive in my time zone?</summary><p>At 00:00 UTC for everyone. In the Netherlands that is 01:00 in winter and 02:00 in summer.</p></details>
+  <details><summary>Which questions are in the Daily Drop?</summary><p>Text questions from the original core set of the 13 categories. Themed packs, picture questions, audio clips and language drills are not used. Questions added later do not change the Drop.</p></details>
+  <details><summary>Can I replay an old Daily Drop?</summary><p>Yes, in Past Drops, which lists every Daily Drop since number 1. Replays are just for fun: they are not ranked and give no water droplets. Past Drops comes with the Remove ads forever purchase.</p></details>
+  <h2>Streaks</h2>
+  <details><summary>How does the streak work?</summary><p>Finishing a Daily Drop on consecutive days builds a streak. Days are UTC days, the same days the Drop uses, so travelling or changing time zone does not break it.</p></details>
+  <details><summary>What is a streak freeze?</summary><p>Free players get one streak freeze every week. If you miss a day, the freeze is used automatically when you next finish a Drop, and your streak survives. Unused freezes do not pile up from week to week.</p></details>
+  <h2>Scores and leaderboards</h2>
+  <details><summary>How is a question scored?</summary><p>In solo play a correct answer is worth 100 points plus up to 50 for speed, and a wrong answer or no answer is worth 0. You get 15 seconds per question in a classic round, 5 seconds in Speed Run. A reading time setting of 0 to 3 seconds gives you extra time to read without changing the points.</p></details>
+  <details><summary>Who decides the Daily Drop score on the leaderboard?</summary><p>The server. It rebuilds the same Drop and scores your answers itself, so the phone's own number is never trusted. The category, correct answer and streak boards use totals reported by each phone, so they are just for fun.</p></details>
+  <details><summary>Why is my score not on the leaderboard yet?</summary><p>Boards refresh every hour, although your own new score shows right away. You also need to be online at some point: a Drop played offline is sent when the phone has a connection again, and the server accepts Drops from the last 7 days.</p></details>
+  <details><summary>What are water droplets?</summary><p>Water droplets are the in-game currency for solo hints: 50/50, 10 extra seconds and Skip. You earn them by playing, including a streak bonus. Hints are switched off in battles and challenge codes, so nobody can buy an advantage there. Droplets stay on the phone they were earned on.</p></details>
+  <h2>Friends and battles</h2>
+  <details><summary>How do I play Knowdrop with friends?</summary><p>Two ways. Pass and play lets 2 to 4 players share one phone. Online, a host creates a game and friends join from their own phones with a room code, a QR code, a PIN, or an open game anyone can join. The host chooses the topics and 5, 10, 15 or 20 questions. A crown goes to the fastest correct answer and the final round pays double points.</p></details>
+  <details><summary>How do I add friends?</summary><p>Add friends with a code or a QR code, then compare scores on the daily and weekly leaderboards. Only your name is shown, never your email. A setting lets you choose who can invite you: everyone, friends, nobody, or an open pool.</p></details>
+  <details><summary>What is a challenge code?</summary><p>Play 7 questions, send the code in WhatsApp or any chat, and your friend plays the exact same questions, even later and even offline, and tries to beat your score.</p></details>
+  <details><summary>Can players chat?</summary><p>No. There is no free text chat. Reactions are stickers and emoji only.</p></details>
+  <h2>Offline, accounts and purchases</h2>
+  <details><summary>Does Knowdrop work offline?</summary><p>Yes. Solo play, the Daily Drop, picture rounds and pass and play work without a connection. Friends, online games and leaderboards need one. The page about the offline trivia game has the full list.</p></details>
+  <details><summary>Do I need an account?</summary><p>No account is needed to play. When you pick a nickname and an avatar, the app quietly creates a simple online account for friends and leaderboards, without an email address or a password.</p></details>
+  <details><summary>I have a new phone. Can I keep my progress?</summary><p>Yes, if you sign in with Google. That brings back your stats, streak, stickers and trophies. Water droplets stay on the old phone.</p></details>
+  <details><summary>Is Knowdrop free? How do I remove ads?</summary><p>It is free to play. There are no lives, no energy and no waiting timers. Free players see a small banner on menu and result screens, never during a question or a match, and none in the first 3 days. The Shop has a one-time Remove ads forever purchase, which also unlocks Past Drops. Restore purchases brings it back on another device.</p></details>
+  <details><summary>How do I delete my data and my online account?</summary><p>Use the delete option in the app settings. It removes your stats, streak, droplets, suggestions and settings from the phone, and your online account if you have one. Purchases stay with your Google account and can be restored. If the online account cannot be reached, nothing is wiped, so you can try again.</p></details>
+  <details><summary>Which phones does it run on?</summary><p>Android 8.0 or newer, and iPhone and iPad through the App Store.</p></details>
+  <h2>Questions, mistakes and reminders</h2>
+  <details><summary>How are the questions made and checked?</summary><p>Questions are written with the help of AI and then checked by a separate, independent fact-check against reliable sources. After each answer you see a fun fact and a source link.</p></details>
+  <details><summary>I think a question is wrong. What do I do?</summary><p>Tap Report on the question, pick a reason such as a wrong answer, more than one right answer, outdated or a typo, and we will look at it. You can also email kalmariumservices@gmail.com.</p></details>
+  <details><summary>Can I suggest a topic or a question?</summary><p>Yes. You can suggest a topic, vote for topics, or suggest a full question. Good ideas are reviewed and fact-checked before they can appear.</p></details>
+  <details><summary>Can I get a daily reminder?</summary><p>Yes, and it is optional. If you switch it on, you get at most 2 a day and never at night.</p></details>
+
+  <p class="cta-bottom"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-faq" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto" loading="lazy"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></p>
+
+  <section class="related" aria-labelledby="rel-h">
+  <h2 id="rel-h">More about Knowdrop</h2>
+  <ul>
+    <li><a href="./">Knowdrop home page</a></li>
+    <li><a href="daily-trivia.html">Daily trivia quiz: the Daily Drop</a></li>
+    <li><a href="daily-trivia-categories.html">Daily trivia categories explained</a></li>
+    <li><a href="geography-quiz.html">Geography quiz: countries, capitals and flags</a></li>
+    <li><a href="capitals-quiz.html">World capitals quiz: name the capital of 190+ countries</a></li>
+    <li><a href="flags-quiz.html">Flags quiz: guess the flag as it comes into focus</a></li>
+    <li><a href="offline-trivia-game.html">Offline trivia game: play without WiFi</a></li>
+    <li><a href="trivia-with-friends.html">Trivia with friends: a quiz night on your phones</a></li>
+    <li><a href="how-we-fact-check.html">How every trivia question is fact-checked</a></li>
+    <li><a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=guide&amp;utm_campaign=sister">More apps by Kalmarium Services</a></li>
+  </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">&copy; 2026 Kalmarium Services B.V., Almere, the Netherlands. <a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=footer">All Kalmarium apps</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a><br>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
+</body>
+</html>

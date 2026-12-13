@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Trivia Game for Android: Play Without WiFi</title>
+<meta name="description" content="Knowdrop is a trivia game that plays without WiFi: the Daily Drop, categories, picture rounds and pass and play work offline. See what needs a connection.">
+<link rel="canonical" href="https://knowdrop.kalmarium.com/offline-trivia-game.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14532d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowdrop">
+<meta property="og:title" content="Offline Trivia Game for Android: Play Without WiFi">
+<meta property="og:description" content="Knowdrop is a trivia game that plays without WiFi: the Daily Drop, categories, picture rounds and pass and play work offline. See what needs a connection.">
+<meta property="og:url" content="https://knowdrop.kalmarium.com/offline-trivia-game.html">
+<meta property="og:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knowdrop, fresh trivia every day, with the water drop mascot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline Trivia Game for Android: Play Without WiFi">
+<meta name="twitter:description" content="Knowdrop is a trivia game that plays without WiFi: the Daily Drop, categories, picture rounds and pass and play work offline. See what needs a connection.">
+<meta name="twitter:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<style>
+  :root { --bg:#f6faf7; --text:#12201a; --muted:#4b5d53; --card:#ffffff; --line:#d7e5dc; --brand:#14532d; --brand-2:#15803d; --link:#1d4ed8; --accent:#facc15; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0f0d; --text:#e8efea; --muted:#a3b8ab; --card:#121a16; --line:#22322a; --brand:#22c55e; --brand-2:#16a34a; --link:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(120deg,#14532d,#0e7490); color:#fff; padding:28px 0 32px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { border-radius:20px; flex:none; }
+  header h1 { margin:0; font-size:1.55rem; line-height:1.2; }
+  header .lead { color:#d1fae5; margin:16px 0 20px; font-size:1.05rem; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .app-badge{margin-left:12px;vertical-align:middle}.app-badge img{height:58px;width:auto;display:block}.hero-cta .app-badge,.cta .app-badge{margin-left:0}
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; text-decoration:none; padding:14px 22px; border-radius:10px; line-height:1.2; }
+  .btn:hover { background:#d1fae5; }
+  .cta-bottom { margin:24px 0 0; }
+  .guides ul { padding-left:20px; }
+  .play-badge:focus-visible, .btn:focus-visible, a:focus-visible, .shots:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.9rem; margin:10px 0 0; color:#d1fae5; }
+  h2 { color:var(--brand); font-size:1.3rem; margin:36px 0 10px; padding-bottom:4px; border-bottom:3px solid var(--accent); display:inline-block; }
+  h3 { font-size:1.05rem; margin:0 0 4px; }
+  a { color:var(--link); }
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 12px; margin:12px -16px 0; }
+  .shots img { scroll-snap-align:start; flex:none; width:200px; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; gap:12px; grid-template-columns:1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand-2); border-radius:12px; padding:12px 16px; }
+  .card p { margin:0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .more ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding:20px 0 36px; color:var(--muted); font-size:.92rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } header h1 { font-size:2rem; } .shots img { width:220px; } }
+  .crumb { color:#d1fae5; font-size:.95rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:2px; }
+  .crumb:hover { text-decoration:underline; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .play-badge:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,220px)); gap:14px; margin:18px 0 6px; }
+  .pair figure { margin:0; }
+  .pair img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .pair figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  .cta-bottom { margin:24px 0 0; }
+  .related ul { padding-left:20px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Knowdrop work without internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The question bank, the pictures and the audio clips are stored on your phone, so the Daily Drop, solo rounds in all categories, Picture Reveal, Speed Run, Sudden Death and pass and play work with no connection. Friends, online games and leaderboards need one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I play the Daily Drop offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The app builds the day's 10 questions on the phone, so the new Drop appears at 00:00 UTC even in airplane mode. Your streak counts. Your score is sent to the leaderboard when the phone is online again, as long as the Drop is from the last 7 days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which features need a connection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Adding friends, online games with a room code, QR code or PIN, the daily and weekly leaderboards, voting on topics, Google sign-in, purchases and the daily check for new questions. Banner ads also need a connection, so you see none offline."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to download anything before going offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The questions and pictures come with the app. It helps to open the app once while online, so it can create your online account and check for new questions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to a report I make offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is kept on the phone and sent automatically when the phone can reach the server. A question suggestion you write offline works the same way."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the picture quiz available offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Picture Reveal, the flags, landmarks, animals and cars quiz, uses pictures that are stored in the app, so it works without WiFi."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://apps.kalmarium.com/#org",
+   "name": "Kalmarium Services",
+   "legalName": "Kalmarium Services B.V.",
+   "alternateName": [
+    "Kalmarium",
+    "Kalmarium Apps"
+   ],
+   "url": "https://apps.kalmarium.com/",
+   "logo": "https://apps.kalmarium.com/brand/dev-icon-512.png",
+   "email": "kalmariumservices@gmail.com",
+   "sameAs": [
+    "https://play.google.com/store/apps/developer?id=Kalmarium+Services",
+    "https://www.youtube.com/@kalmariumservices",
+    "https://kalmarium.com"
+   ]
+  }
+ ]
+}
+</script>
+<script defer src="https://overwatch.kalmarium.com/h.js" data-app="knowdrop"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/icon.png" width="72" height="72" alt="Knowdrop app icon: a smiling water drop with a green brain">
+      <div>
+        <a class="crumb" href="./">Knowdrop</a>
+        <h1>Offline trivia game for Android: play without WiFi</h1>
+      </div>
+    </div>
+    <p class="lead">Knowdrop keeps its whole question bank on your phone, so most of the game works with no WiFi and no mobile data. This page lists exactly what works offline and what needs a connection.</p>
+    <div class="hero-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-offline-trivia-game" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>What is on your phone</h2>
+  <p>Knowdrop comes with its question bank built in: more than 13,000 questions in 13 categories, the themed packs, the picture packs with their pictures, and the audio clips used for the Name That Tune questions. Nothing has to be downloaded before your first game, and nothing is streamed while you answer a question. That is why a trivia game with no WiFi is not a special mode here. It is how the app is built.</p>
+
+  <h2>What works offline</h2>
+  <ul>
+    <li><strong>The Daily Drop.</strong> The app builds the 10 questions of the day on your phone from the question bank and the date in UTC, so the new Drop is there at 00:00 UTC even in airplane mode. Your streak, your weekly streak freeze and your result are stored on the phone as well.</li>
+    <li><strong>Solo rounds.</strong> Classic rounds of 10 questions in all 13 categories and their subcategories, the themed packs, Speed Run with 5 seconds per question, and Sudden Death.</li>
+    <li><strong>Picture Reveal.</strong> The pictures for the <a href="flags-quiz.html">flags quiz</a>, landmarks, animals and cars are inside the app, so the picture rounds work offline too.</li>
+    <li><strong>Pass and play.</strong> 2 to 4 players share one phone and take turns. No connection is needed.</li>
+    <li><strong>A challenge code from a friend.</strong> If someone sends you a challenge code, you can play their questions offline and try to beat their score. Sending a code to a friend needs a chat app that is online, of course.</li>
+    <li><strong>Your own screens.</strong> The sticker album, trophies, your statistics with accuracy per category, the list of questions to fix, and settings such as reading time and the dark or bright look all live on the phone.</li>
+  </ul>
+
+  <h2>What needs a connection</h2>
+  <ul>
+    <li><strong>Friends and online games.</strong> Adding friends, answering friend requests, and hosting or joining an online game with a room code, a QR code, a PIN or an open game. The server runs these games, so every player needs to be online. <a href="trivia-with-friends.html">Trivia with friends</a> explains how they work.</li>
+    <li><strong>Leaderboards.</strong> The daily and weekly boards, worldwide and with friends, come from the server and refresh every hour. Offline, the app shows the last board it loaded and says so. If it never loaded one, it asks you to connect.</li>
+    <li><strong>Voting on topics.</strong> Voting for a topic or suggesting one needs a connection, and the list of voted topics only shows when it loaded online.</li>
+    <li><strong>Google sign-in and purchases.</strong> Signing in with Google, restoring your progress on a new phone, buying Remove ads forever and restoring purchases all go through the internet.</li>
+    <li><strong>New questions.</strong> Once a day, when the phone has a connection, the app checks whether new questions or pictures are available and downloads them. A new question bank is used from the next time you start the app, so a game in progress never changes under you.</li>
+    <li><strong>Ads.</strong> Free players see a small banner on menu and result screens, never during a question. The banner is loaded from the internet, so offline there is none. An ad you can watch in the Shop for water droplets also needs a connection.</li>
+  </ul>
+
+  <h2>What happens to a Daily Drop you play offline</h2>
+  <p>You can play the Daily Drop without a connection and still keep your streak. The ranking part waits. Your answers are stored on the phone, and when the phone is online again they are sent to the server, which scores the Drop itself and puts you on the daily and weekly boards. The server accepts a Drop from the last 7 days, so a few days without a signal do not cost you a place on the board. It needs the online account the app creates quietly in the background after you pick a name and an avatar. If you were offline when you first set up, the app tries again the next time it starts.</p>
+
+  <h2>Reports and question suggestions</h2>
+  <p>If you tap Report on a question while offline, the report is kept on the phone and sent later. A question suggestion you write works the same way. You do not have to retype anything.</p>
+
+  <h2>Before you go offline</h2>
+  <p>Open the app once while you are online, so it can finish creating your account and check for new questions. After that you are ready for a flight or a train ride. The app takes the date from your phone's clock and uses UTC days for the Daily Drop and for streaks, so the clock should be right. Knowdrop is free to play, with no lives, no energy and no waiting timers, so there is nothing to wait for on a long trip. It needs Android 8.0 or newer, and it is also on the App Store for iPhone and iPad.</p>
+  <p>For the Daily Drop in detail read <a href="daily-trivia.html">the Daily Drop guide</a>, and for what the questions cover see <a href="daily-trivia-categories.html">the category guide</a>.</p>
+  <div class="pair"><figure><img src="img/picture-reveal.webp" width="360" height="640" loading="lazy" alt="Picture Reveal question: a pixelated landmark with four answer options and a countdown"><figcaption>Picture Reveal plays offline</figcaption></figure></div>
+
+
+  <h2>Questions and answers</h2>
+  <details><summary>Does Knowdrop work without internet?</summary><p>Yes. The question bank, the pictures and the audio clips are stored on your phone, so the Daily Drop, solo rounds in all categories, Picture Reveal, Speed Run, Sudden Death and pass and play work with no connection. Friends, online games and leaderboards need one.</p></details>
+  <details><summary>Can I play the Daily Drop offline?</summary><p>Yes. The app builds the day's 10 questions on the phone, so the new Drop appears at 00:00 UTC even in airplane mode. Your streak counts. Your score is sent to the leaderboard when the phone is online again, as long as the Drop is from the last 7 days.</p></details>
+  <details><summary>Which features need a connection?</summary><p>Adding friends, online games with a room code, QR code or PIN, the daily and weekly leaderboards, voting on topics, Google sign-in, purchases and the daily check for new questions. Banner ads also need a connection, so you see none offline.</p></details>
+  <details><summary>Do I need to download anything before going offline?</summary><p>No. The questions and pictures come with the app. It helps to open the app once while online, so it can create your online account and check for new questions.</p></details>
+  <details><summary>What happens to a report I make offline?</summary><p>It is kept on the phone and sent automatically when the phone can reach the server. A question suggestion you write offline works the same way.</p></details>
+  <details><summary>Is the picture quiz available offline?</summary><p>Yes. Picture Reveal, the flags, landmarks, animals and cars quiz, uses pictures that are stored in the app, so it works without WiFi.</p></details>
+
+  <p class="cta-bottom"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-offline-trivia-game" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto" loading="lazy"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></p>
+
+  <section class="related" aria-labelledby="rel-h">
+  <h2 id="rel-h">More about Knowdrop</h2>
+  <ul>
+    <li><a href="./">Knowdrop home page</a></li>
+    <li><a href="daily-trivia.html">Daily trivia quiz: the Daily Drop</a></li>
+    <li><a href="daily-trivia-categories.html">Daily trivia categories explained</a></li>
+    <li><a href="geography-quiz.html">Geography quiz: countries, capitals and flags</a></li>
+    <li><a href="capitals-quiz.html">World capitals quiz: name the capital of 190+ countries</a></li>
+    <li><a href="flags-quiz.html">Flags quiz: guess the flag as it comes into focus</a></li>
+    <li><a href="trivia-with-friends.html">Trivia with friends: a quiz night on your phones</a></li>
+    <li><a href="faq.html">Knowdrop FAQ: Daily Drop, scores and friends</a></li>
+    <li><a href="how-we-fact-check.html">How every trivia question is fact-checked</a></li>
+    <li><a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=guide&amp;utm_campaign=sister">More apps by Kalmarium Services</a></li>
+  </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">&copy; 2026 Kalmarium Services B.V., Almere, the Netherlands. <a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=footer">All Kalmarium apps</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a><br>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
+</body>
+</html>

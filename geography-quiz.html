@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geography Quiz for Android: Countries, Capitals and Flags</title>
+<meta name="description" content="A geography quiz app for Android: more than 3,000 fact-checked questions on countries, capitals, continents and economies, plus flags and landmarks. Plays offline.">
+<link rel="canonical" href="https://knowdrop.kalmarium.com/geography-quiz.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#14532d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowdrop">
+<meta property="og:title" content="Geography Quiz for Android: Countries, Capitals and Flags">
+<meta property="og:description" content="A geography quiz app for Android: more than 3,000 fact-checked questions on countries, capitals, continents and economies, plus flags and landmarks. Plays offline.">
+<meta property="og:url" content="https://knowdrop.kalmarium.com/geography-quiz.html">
+<meta property="og:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knowdrop, fresh trivia every day, with the water drop mascot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geography Quiz for Android: Countries, Capitals and Flags">
+<meta name="twitter:description" content="A geography quiz app for Android: more than 3,000 fact-checked questions on countries, capitals, continents and economies, plus flags and landmarks. Plays offline.">
+<meta name="twitter:image" content="https://knowdrop.kalmarium.com/img/og.jpg">
+<style>
+  :root { --bg:#f6faf7; --text:#12201a; --muted:#4b5d53; --card:#ffffff; --line:#d7e5dc; --brand:#14532d; --brand-2:#15803d; --link:#1d4ed8; --accent:#facc15; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0f0d; --text:#e8efea; --muted:#a3b8ab; --card:#121a16; --line:#22322a; --brand:#22c55e; --brand-2:#16a34a; --link:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header { background:linear-gradient(120deg,#14532d,#0e7490); color:#fff; padding:28px 0 32px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { border-radius:20px; flex:none; }
+  header h1 { margin:0; font-size:1.55rem; line-height:1.2; }
+  header .lead { color:#d1fae5; margin:16px 0 20px; font-size:1.05rem; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .app-badge{margin-left:12px;vertical-align:middle}.app-badge img{height:58px;width:auto;display:block}.hero-cta .app-badge,.cta .app-badge{margin-left:0}
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .btn { display:inline-block; background:#fff; color:#14532d; font-weight:700; text-decoration:none; padding:14px 22px; border-radius:10px; line-height:1.2; }
+  .btn:hover { background:#d1fae5; }
+  .cta-bottom { margin:24px 0 0; }
+  .guides ul { padding-left:20px; }
+  .play-badge:focus-visible, .btn:focus-visible, a:focus-visible, .shots:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.9rem; margin:10px 0 0; color:#d1fae5; }
+  h2 { color:var(--brand); font-size:1.3rem; margin:36px 0 10px; padding-bottom:4px; border-bottom:3px solid var(--accent); display:inline-block; }
+  h3 { font-size:1.05rem; margin:0 0 4px; }
+  a { color:var(--link); }
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 12px; margin:12px -16px 0; }
+  .shots img { scroll-snap-align:start; flex:none; width:200px; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; gap:12px; grid-template-columns:1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--brand-2); border-radius:12px; padding:12px 16px; }
+  .card p { margin:0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .more ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding:20px 0 36px; color:var(--muted); font-size:.92rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } header h1 { font-size:2rem; } .shots img { width:220px; } }
+  .crumb { color:#d1fae5; font-size:.95rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:2px; }
+  .crumb:hover { text-decoration:underline; }
+  .hero-cta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .play-badge { display:inline-block; line-height:0; border-radius:8px; }
+  .play-badge:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,220px)); gap:14px; margin:18px 0 6px; }
+  .pair figure { margin:0; }
+  .pair img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .pair figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  .cta-bottom { margin:24px 0 0; }
+  .related ul { padding-left:20px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a geography quiz in Knowdrop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Three of the 13 categories are geography: Geography with more than 900 questions, Countries & Capitals with more than 1,100, and Economy & Geography with about 1,000. Picture Reveal adds flags and landmarks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I practise one continent at a time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Geography has Global, Europe, Asia, Americas, Africa and Oceania & Polar. Countries & Capitals is split into Europe, Asia, Americas, Africa and Oceania & Islands. Pick a subcategory or play the whole category."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Knowdrop have a countries and capitals quiz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Countries & Capitals category has a capital question for more than 190 countries, and there is a separate Capital Cities pack of 100 questions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a flags and landmarks quiz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Picture Reveal shows a pixelated picture that comes into focus. The Flags of the World and Famous Landmarks packs have 100 questions each."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the geography quiz work offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The questions and pictures are stored on your phone, so you can play without WiFi. Online games with friends and leaderboards need a connection."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I play the geography quiz with friends?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Host a game, pick a geography category as the topic, and friends join from their own phones with a room code, a QR code or a PIN. You can also pass one phone around with 2 to 4 players."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://apps.kalmarium.com/#org",
+   "name": "Kalmarium Services",
+   "legalName": "Kalmarium Services B.V.",
+   "alternateName": [
+    "Kalmarium",
+    "Kalmarium Apps"
+   ],
+   "url": "https://apps.kalmarium.com/",
+   "logo": "https://apps.kalmarium.com/brand/dev-icon-512.png",
+   "email": "kalmariumservices@gmail.com",
+   "sameAs": [
+    "https://play.google.com/store/apps/developer?id=Kalmarium+Services",
+    "https://www.youtube.com/@kalmariumservices",
+    "https://kalmarium.com"
+   ]
+  }
+ ]
+}
+</script>
+<script defer src="https://overwatch.kalmarium.com/h.js" data-app="knowdrop"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/icon.png" width="72" height="72" alt="Knowdrop app icon: a smiling water drop with a green brain">
+      <div>
+        <a class="crumb" href="./">Knowdrop</a>
+        <h1>Geography quiz for Android: countries, capitals and flags</h1>
+      </div>
+    </div>
+    <p class="lead">Knowdrop is a trivia game with a strong geography side: three geography categories with more than 3,000 questions, plus picture rounds for flags and landmarks. Pick a continent, play offline, and learn something after every answer.</p>
+    <div class="hero-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-geography-quiz" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Three geography categories</h2>
+  <p>Knowdrop has 13 trivia categories, and three of them are geography. Every question has four answers, and after each answer you see a fun fact and a link to the source. The counts below come from the question bank at the start of December 2026, and new questions arrive over the air without an app update.</p>
+  <ul>
+    <li><strong>Geography</strong> has more than 900 questions in six parts: Global, Europe, Asia, Americas, Africa, and Oceania &amp; Polar. Expect rivers, seas, mountains, cities and map terms. An easy one asks which river flows through Paris. A hard one asks what a sandbar that joins an island to the mainland is called (a tombolo).</li>
+    <li><strong>Countries &amp; Capitals</strong> has more than 1,100 questions, split into Europe, Asia, Americas, Africa, and Oceania &amp; Islands. It covers capitals, neighbours, flags and national symbols, for example the capital of Turkmenistan (Ashgabat) or which two big neighbours border Mongolia (China and Russia).</li>
+    <li><strong>Economy &amp; Geography</strong> has about 1,000 questions on economies, currencies, trade and business, grouped by region: Global Economy, Europe, Asia, Americas, and Africa &amp; Oceania. It is the category for questions such as what a general, sustained fall in prices is called (deflation).</li>
+  </ul>
+
+  <h2>Capitals and flags have their own guides</h2>
+  <p>If you only want capitals, read the <a href="capitals-quiz.html">world capitals quiz</a> guide. Countries &amp; Capitals has a capital question for more than 190 countries, from easy ones to hard ones, and there is a separate themed pack called Capital Cities with 100 more questions. Its default game style is Sudden Death, where one wrong answer ends the round.</p>
+  <p>For flags, Knowdrop has Picture Reveal. A pixelated picture comes into focus over 10 seconds while you choose one of four answers, and the sooner you answer correctly, the more you score. The Flags of the World pack has 100 questions, and the Famous Landmarks pack has another 100 with the question &quot;Where in the world is this?&quot;. The <a href="flags-quiz.html">flags quiz</a> guide explains the picture rounds in full.</p>
+
+  <h2>How to practise a region</h2>
+  <p>On the home screen you tap a category and choose one of its subcategories, such as Europe or Africa, or play the whole category. A normal round has 10 questions, and the game prefers questions you have not seen for a while, so a short session does not repeat itself. Easy, medium and hard questions are mixed, so a beginner and a map fan can both get something out of it. Beyond normal rounds there is Speed Run, with 5 seconds per question, and Sudden Death for a streak of right answers.</p>
+  <p>Geography questions also appear in the <a href="daily-trivia.html">Daily Drop</a>, the 10 questions everyone gets on the same day, next to the other categories. If you want to know which questions the Drop can use, see <a href="daily-trivia-categories.html">the category guide</a>.</p>
+
+  <h2>Play it with friends or offline</h2>
+  <p>Hosting a quiz night? Pick Countries &amp; Capitals or Geography as the topic. Up to 4 players can share one phone with pass and play, or each join from their own phone with a room code, a QR code or a PIN, as described in <a href="trivia-with-friends.html">trivia with friends</a>. A crown goes to the fastest correct answer on each question.</p>
+  <p>On your own, the whole quiz works <a href="offline-trivia-game.html">offline</a>, which suits a flight to a country you are about to visit. Every question is written with the help of AI and then checked by a separate fact-check against reliable sources, see <a href="how-we-fact-check.html">how we fact-check</a>. If you think an answer is wrong, tap Report on the question. Knowdrop is free to play and needs Android 8.0 or newer. It is also on the App Store for iPhone and iPad.</p>
+
+
+  <h2>Questions and answers</h2>
+  <details><summary>Is there a geography quiz in Knowdrop?</summary><p>Yes. Three of the 13 categories are geography: Geography with more than 900 questions, Countries &amp; Capitals with more than 1,100, and Economy &amp; Geography with about 1,000. Picture Reveal adds flags and landmarks.</p></details>
+  <details><summary>Can I practise one continent at a time?</summary><p>Yes. Geography has Global, Europe, Asia, Americas, Africa and Oceania &amp; Polar. Countries &amp; Capitals is split into Europe, Asia, Americas, Africa and Oceania &amp; Islands. Pick a subcategory or play the whole category.</p></details>
+  <details><summary>Does Knowdrop have a countries and capitals quiz?</summary><p>Yes. The Countries &amp; Capitals category has a capital question for more than 190 countries, and there is a separate Capital Cities pack of 100 questions.</p></details>
+  <details><summary>Is there a flags and landmarks quiz?</summary><p>Yes. Picture Reveal shows a pixelated picture that comes into focus. The Flags of the World and Famous Landmarks packs have 100 questions each.</p></details>
+  <details><summary>Does the geography quiz work offline?</summary><p>Yes. The questions and pictures are stored on your phone, so you can play without WiFi. Online games with friends and leaderboards need a connection.</p></details>
+  <details><summary>Can I play the geography quiz with friends?</summary><p>Yes. Host a game, pick a geography category as the topic, and friends join from their own phones with a room code, a QR code or a PIN. You can also pass one phone around with 2 to 4 players.</p></details>
+
+  <p class="cta-bottom"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.kalmarium.quizdrop&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-geography-quiz" aria-label="Get it on Google Play: Knowdrop" rel="noopener"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="width:200px;height:auto" loading="lazy"></a> <a class="play-badge app-badge" href="https://apps.apple.com/app/id6840039359" aria-label="Download on the App Store: Knowdrop" rel="noopener"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></p>
+
+  <section class="related" aria-labelledby="rel-h">
+  <h2 id="rel-h">More about Knowdrop</h2>
+  <ul>
+    <li><a href="./">Knowdrop home page</a></li>
+    <li><a href="daily-trivia.html">Daily trivia quiz: the Daily Drop</a></li>
+    <li><a href="daily-trivia-categories.html">Daily trivia categories explained</a></li>
+    <li><a href="capitals-quiz.html">World capitals quiz: name the capital of 190+ countries</a></li>
+    <li><a href="flags-quiz.html">Flags quiz: guess the flag as it comes into focus</a></li>
+    <li><a href="offline-trivia-game.html">Offline trivia game: play without WiFi</a></li>
+    <li><a href="trivia-with-friends.html">Trivia with friends: a quiz night on your phones</a></li>
+    <li><a href="faq.html">Knowdrop FAQ: Daily Drop, scores and friends</a></li>
+    <li><a href="how-we-fact-check.html">How every trivia question is fact-checked</a></li>
+    <li><a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=guide&amp;utm_campaign=sister">More apps by Kalmarium Services</a></li>
+  </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">&copy; 2026 Kalmarium Services B.V., Almere, the Netherlands. <a href="https://apps.kalmarium.com/?utm_source=knowdrop&amp;utm_medium=footer">All Kalmarium apps</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a><br>Google Play and the Google Play logo are trademarks of Google LLC.</div>
+</footer>
+</body>
+</html>
